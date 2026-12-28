@@ -587,3 +587,8 @@ html.intro-on .intro { background: #050506; }
   .work-media .work-cover,
   .work-media.has-reveal::after { transition: none; }
 }
+
+/* OUTTLAW®: conservar el encuadre de las personas */
+.case-gallery img[src="assets/outtlaw-campana-retrato.jpg"] { object-position: center 15%; }
+.case-gallery img[src="assets/outtlaw-campana-azotea.jpg"] { object-position: center 35%; }
+.case-gallery img[src="assets/outtlaw-denom-playa.jpg"] { object-position: center 85%; }

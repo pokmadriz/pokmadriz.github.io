@@ -98,7 +98,7 @@
         return '<a class="case-link" href="' + esc(l.href) + '" target="_blank" rel="noopener"><span class="mono">' + esc(l.label) + '</span><span>' + esc(l.value) + '</span><span aria-hidden="true">↗</span></a>';
       }).join("") + '</div>' : "") +
       (p.notice ? '<div class="case-notice"><span class="mono">Confidencialidad</span><p>' + esc(p.notice) + '</p></div>' : "") +
-      (p.video ? '<div class="case-video"><div class="case-video-head"><span class="mono">' + esc(p.video.label) + '</span><span class="mono">Vídeo</span></div><div class="case-video-stage' + (p.id === "synora" ? " is-portrait" : "") + '"><video controls playsinline muted loop preload="metadata" poster="' + esc(p.video.poster) + '" aria-label="' + esc(p.video.label) + '"><source src="' + esc(p.video.src) + '" type="video/mp4"></video></div></div>' : "") +
+      (p.video ? '<div class="case-video"><div class="case-video-head"><span class="mono">' + esc(p.video.label) + '</span><span class="mono">Vídeo</span></div><div class="case-video-stage' + (p.id === "synora" || p.video.portrait ? " is-portrait" : "") + '"><video controls playsinline muted loop preload="metadata" poster="' + esc(p.video.poster) + '" aria-label="' + esc(p.video.label) + '"><source src="' + esc(p.video.src) + '" type="video/mp4"></video></div></div>' : "") +
       (p.gallery && p.gallery.length ? '<div class="case-gallery">' + p.gallery.map(function (g, k) {
         var span = g.span || "half";
         var fit = g.fit === "contain" ? " is-contain" : "";

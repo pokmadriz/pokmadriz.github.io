@@ -419,5 +419,25 @@
     }
   })();
 
+
+  // Copy email on click (while keeping text directly selectable)
+  var copyEl = document.getElementById("copy-email");
+  var copyHint = document.getElementById("copy-email-hint");
+  if (copyEl && copyHint) {
+    function doCopy() {
+      var sel = window.getSelection && window.getSelection().toString();
+      if (sel) return;
+      var val = copyEl.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          copyHint.textContent = "Copiado ✓";
+          setTimeout(function () { copyHint.textContent = "Copiar"; }, 2200);
+        }).catch(function () {});
+      }
+    }
+    copyEl.addEventListener("click", doCopy);
+    copyEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doCopy(); } });
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

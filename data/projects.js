@@ -1,8 +1,10 @@
 /*
  * Datos del portfolio — Álvaro Martín · POK
  * Añadir un proyecto: copia un bloque de "selected" y apunta cover/gallery a assets/.
- * Añadir una pieza de archivo: añade una entrada en "archive".
- * "size" en archive: "tall" | "wide" | "normal" (controla la retícula).
+ * gallery[].span controla la retícula editorial del caso: "hero" (ancho completo),
+ *   "wide" (2/3), "half" (1/2), "third" (1/3, vertical).
+ * Añadir una pieza a "Trabajos varios": añade una entrada en "archive".
+ *   type: "video" para clips (src = mp4, poster = imagen).
  */
 window.PORTFOLIO = {
   selected: [
@@ -10,20 +12,30 @@ window.PORTFOLIO = {
       id: "synora",
       index: "01",
       title: "Synora",
-      subtitle: "Identidad visual y sistemas de campañas",
-      role: "Dirección creativa e identidad visual",
-      focus: ["Identidad visual", "Dirección de arte", "Campañas"],
-      cover: "assets/synora-luxury-campaign.jpg",
-      coverAlt: "Campaña de moda de Synora con modelo y bolso",
-      context: "Synora es un proyecto de dirección creativa y producción visual. El trabajo incluye la identidad visual y un sistema de campañas de moda, belleza y producto pensado para marcas.",
-      direction: "Imagen de moda editorial con luz cuidada, composiciones limpias y acabado de campaña. Cada pieza se produce bajo una dirección de arte constante, para que todas pertenezcan al mismo universo.",
-      deliverables: ["Identidad visual", "Dirección de arte de campañas", "Producción de imagen", "Contenido para redes"],
+      subtitle: "Identidad de marca, logo y dirección de arte de campañas",
+      role: "Dirección creativa e identidad de marca",
+      focus: ["Logo e identidad", "Dirección de arte", "Campañas", "Anuncio"],
+      cover: "assets/synora-cover-logo.jpg",
+      coverAlt: "Logotipo cromado de Synora junto al nombre de la marca sobre fondo negro",
+      context: "Synora es una marca construida desde su identidad: diseño del logotipo, sistema visual y manual de marca. Sobre esa base se desarrolló la dirección de arte de campañas de moda, belleza y producto, y un anuncio de presentación.",
+      direction: "Un símbolo cromado con destello, tipografía serif elegante y una paleta oscura con acentos metálicos. La misma dirección de arte se mantiene en campañas, piezas para redes y anuncio, para que todo pertenezca al mismo universo.",
+      deliverables: ["Diseño de logotipo", "Manual de identidad de marca", "Dirección de arte de campañas", "Anuncio de presentación", "Contenido para redes"],
+      video: {
+        src: "assets/video/synora-anuncio.mp4",
+        poster: "assets/video/synora-anuncio-poster.jpg",
+        label: "Anuncio de presentación de Synora"
+      },
       gallery: [
-        { src: "assets/synora-luxury-campaign.jpg", alt: "Campaña de moda con bolso" },
-        { src: "assets/synora-fragrance.jpg", alt: "Campaña de perfume" },
-        { src: "assets/synora-moda-editorial.jpg", alt: "Editorial de moda en color" },
-        { src: "assets/synora-celia-camera.jpg", alt: "Retrato de moda en estudio" },
-        { src: "assets/synora-anillo.jpg", alt: "Campaña de joyería con anillo" }
+        { src: "assets/synora-manual-logo.jpg", alt: "Manual de identidad: construcción del logotipo", span: "hero" },
+        { src: "assets/synora-manual-chrome.jpg", alt: "Manual de identidad: versión cromada del símbolo", span: "half" },
+        { src: "assets/synora-manual-tipografia.jpg", alt: "Manual de identidad: tipografía", span: "half" },
+        { src: "assets/synora-luxury-campaign.jpg", alt: "Campaña de moda con bolso", span: "third" },
+        { src: "assets/synora-fragrance.jpg", alt: "Campaña de perfume", span: "third" },
+        { src: "assets/synora-anillo.jpg", alt: "Campaña de joyería con anillo", span: "third" },
+        { src: "assets/synora-moda-editorial.jpg", alt: "Editorial de moda en color", span: "wide" },
+        { src: "assets/synora-celia-camera.jpg", alt: "Retrato de moda en estudio", span: "third" },
+        { src: "assets/synora-manual-paleta.jpg", alt: "Manual de identidad: paleta de color", span: "half" },
+        { src: "assets/synora-manual-aplicaciones.jpg", alt: "Manual de identidad: aplicaciones de marca", span: "half" }
       ]
     },
     {
@@ -38,44 +50,54 @@ window.PORTFOLIO = {
       context: "Second Chance es una serie de ficción ambientada en Madrid y en UDIT. El proyecto desarrolla su universo visual: personajes, localizaciones, escenas, presentación y una animática de un minuto.",
       direction: "Una estética cinematográfica y nocturna, con lluvia, contrastes altos y un acento magenta en el título. El trabajo consistió en mantener la continuidad de personajes, luz y tono entre escenas, fichas de personaje y piezas de presentación.",
       deliverables: ["Dirección de arte", "Diseño de personajes y fichas", "Escenas y localizaciones", "Presentación", "Animática"],
+      video: {
+        src: "assets/video/second-chance-animatica.mp4",
+        poster: "assets/video/second-chance-poster.jpg",
+        label: "Animática de Second Chance"
+      },
       gallery: [
-        { src: "assets/sc-poster.jpg", alt: "Imagen principal de Second Chance" },
-        { src: "assets/sc-triptico.jpg", alt: "Los tres protagonistas caminando" },
-        { src: "assets/sc-pasillo.jpg", alt: "Pasillo de la universidad" },
-        { src: "assets/sc-marcos-ficha.jpg", alt: "Ficha de personaje: Marcos" },
-        { src: "assets/sc-juan-ficha.jpg", alt: "Ficha de personaje: Juan" },
-        { src: "assets/sc-maria-ficha.jpg", alt: "Ficha de personaje: María" }
+        { src: "assets/sc-poster.jpg", alt: "Imagen principal de Second Chance", span: "hero" },
+        { src: "assets/sc-marcos-ficha.jpg", alt: "Ficha de personaje: Marcos", span: "third" },
+        { src: "assets/sc-juan-ficha.jpg", alt: "Ficha de personaje: Juan", span: "third" },
+        { src: "assets/sc-maria-ficha.jpg", alt: "Ficha de personaje: María", span: "third" },
+        { src: "assets/sc-triptico.jpg", alt: "Los tres protagonistas caminando", span: "half" },
+        { src: "assets/sc-pasillo.jpg", alt: "Pasillo de la universidad", span: "half" }
       ]
     },
     {
       id: "outtlaw",
       index: "03",
       title: "OUTTLAW®",
-      subtitle: "Marca propia: dirección creativa, producto y ecommerce",
+      subtitle: "Marca propia: esencia, identidad y dirección creativa",
       role: "Fundador y director creativo",
-      focus: ["Dirección de marca", "Diseño de producto", "Ecommerce"],
-      cover: "assets/outtlaw-kintsugi.jpg",
-      coverAlt: "Pieza Kintsugi enmarcada de OUTTLAW® sobre fondo negro",
-      context: "OUTTLAW® es una marca propia construida desde cero: identidad, diseño de producto, tienda online, email y campañas. Funciona como un laboratorio real donde cada decisión de marca se prueba con producto y clientes reales.",
-      direction: "Una dirección de marca sobria y editorial, sobre fondos oscuros, que da coherencia al producto, la fotografía, la tienda online y la comunicación. El trabajo abarca desde el concepto de cada pieza hasta cómo se presenta en ecommerce.",
-      deliverables: ["Dirección de marca e identidad", "Diseño de producto", "Tienda online y fichas de producto", "Fotografía y detalle de producto", "Email marketing"],
+      focus: ["Esencia de marca", "Identidad", "Dirección creativa", "Dirección de arte"],
+      cover: "assets/outtlaw-cover-tt.jpg",
+      coverAlt: "Monograma TT y logotipo OUTTLAW® sobre fondo negro",
+      context: "OUTTLAW® es una marca propia construida desde cero. El trabajo parte de su esencia: el monograma TT, el logotipo y un universo visual oscuro y editorial que define cómo se presenta la marca en cada pieza.",
+      direction: "Una dirección creativa sobria, sobre fondos negros, donde el monograma, la tipografía serif, la luz y el detalle construyen un universo reconocible. Cada pieza —producto, fotografía o campaña— responde a esa misma identidad.",
+      deliverables: ["Esencia y dirección de marca", "Monograma TT y logotipo", "Dirección de arte y universo visual", "Fotografía y detalle", "Campañas"],
       gallery: [
-        { src: "assets/outtlaw-kintsugi.jpg", alt: "Pieza Kintsugi enmarcada" },
-        { src: "assets/outtlaw-maffia-ficha.jpg", alt: "Ficha de producto de camiseta" },
-        { src: "assets/lab-corazon-oro.jpg", alt: "Detalle de pieza con trazos dorados" },
-        { src: "assets/lab-cristales.jpg", alt: "Detalle de cristales" },
-        { src: "assets/outtlaw-torres.jpg", alt: "Imagen nocturna de campaña" },
-        { src: "assets/lab-maffia-glitter.jpg", alt: "Detalle de textil con glitter" }
+        { src: "assets/outtlaw-cover-tt.jpg", alt: "Monograma TT y logotipo OUTTLAW®", span: "hero" },
+        { src: "assets/outtlaw-kintsugi.jpg", alt: "Pieza Kintsugi enmarcada", span: "third" },
+        { src: "assets/lab-corazon-oro.jpg", alt: "Detalle de pieza con trazos dorados", span: "third" },
+        { src: "assets/outtlaw-torres.jpg", alt: "Imagen nocturna de campaña", span: "third" },
+        { src: "assets/lab-cristales.jpg", alt: "Detalle de cristales", span: "half" },
+        { src: "assets/lab-maffia-glitter.jpg", alt: "Detalle de textil con glitter", span: "half" }
       ]
     }
   ],
 
   archive: [
-    { src: "assets/lab-render.jpg", alt: "Render 3D de un estudio", label: "Render 3D · Estudio", size: "wide" },
-    { src: "assets/lab-corazon-oro.jpg", alt: "Detalle de pieza con trazos dorados", label: "Detalle · Kintsugi", size: "tall" },
-    { src: "assets/lab-consola.jpg", alt: "Sesión de estudio con consola", label: "Estudio · Proceso", size: "tall" },
-    { src: "assets/lab-render-clay.jpg", alt: "Boceto 3D en clay del mismo estudio", label: "Boceto 3D · Clay", size: "wide" },
-    { src: "assets/lab-cristales.jpg", alt: "Detalle de cristales", label: "Detalle · Cristales", size: "tall" },
-    { src: "assets/lab-maffia-glitter.jpg", alt: "Detalle de textil con glitter", label: "Detalle · Textil", size: "tall" }
+    { src: "assets/lab-render.jpg", alt: "Render 3D de un estudio", label: "Render 3D · Estudio", orient: "portrait" },
+    { type: "video", src: "assets/video/synora-anuncio.mp4", poster: "assets/video/synora-anuncio-poster.jpg", alt: "Anuncio de presentación de Synora", label: "Synora · Anuncio", orient: "portrait" },
+    { src: "assets/lab-corazon-oro.jpg", alt: "Detalle de pieza con trazos dorados", label: "Detalle · Kintsugi", orient: "portrait" },
+    { src: "assets/synora-manual-logo.jpg", alt: "Manual de identidad de Synora: logotipo", label: "Synora · Identidad", orient: "landscape" },
+    { src: "assets/lab-consola.jpg", alt: "Sesión de estudio con consola", label: "Estudio · Proceso", orient: "portrait" },
+    { type: "video", src: "assets/video/second-chance-animatica.mp4", poster: "assets/video/second-chance-poster.jpg", alt: "Animática de Second Chance", label: "Second Chance · Animática", orient: "landscape" },
+    { src: "assets/lab-render-clay.jpg", alt: "Boceto 3D en clay del mismo estudio", label: "Boceto 3D · Clay", orient: "portrait" },
+    { src: "assets/lab-cristales.jpg", alt: "Detalle de cristales", label: "Detalle · Cristales", orient: "portrait" },
+    { src: "assets/synora-moda-editorial.jpg", alt: "Editorial de moda en color", label: "Synora · Editorial", orient: "landscape" },
+    { src: "assets/lab-maffia-glitter.jpg", alt: "Detalle de textil con glitter", label: "Detalle · Textil", orient: "portrait" },
+    { src: "assets/sc-triptico.jpg", alt: "Los tres protagonistas de Second Chance caminando", label: "Second Chance · Escena", orient: "landscape" }
   ]
 };

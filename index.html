@@ -11,9 +11,9 @@
   <meta property="og:url" content="https://pokmadriz.github.io/">
   <meta property="og:image" content="https://pokmadriz.github.io/assets/og-portfolio-pok.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#09090B">
+  <meta name="theme-color" content="#050506">
   <link rel="canonical" href="https://pokmadriz.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23F5F5F7' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23F5F5F7' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
         <a href="#enfoque">Enfoque</a>
-        <a href="#archivo">Archivo</a>
+        <a href="#trabajos">Trabajos varios</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -117,16 +117,19 @@
       </div>
     </section>
 
-    <!-- 03 ARCHIVO -->
-    <section id="archivo" class="section">
+    <!-- 03 TRABAJOS VARIOS -->
+    <section id="trabajos" class="section reel-sec">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="mono">Archivo / Lab</span>
-          <h2>Piezas &amp; experimentos</h2>
-          <span class="mono sec-count">3D · Detalle · Proceso</span>
+        <div class="sec-head reel-head">
+          <span class="mono">Trabajos varios</span>
+          <h2>Piezas sueltas</h2>
+          <div class="reel-nav">
+            <button class="reel-btn" id="reel-prev" type="button" aria-label="Pieza anterior">←</button>
+            <button class="reel-btn" id="reel-next" type="button" aria-label="Pieza siguiente">→</button>
+          </div>
         </div>
-        <div class="lab" id="lab"></div>
       </div>
+      <div class="reel" id="lab" tabindex="0" aria-label="Carrusel de trabajos varios"></div>
     </section>
 
     <!-- 04 SOBRE MÍ -->
@@ -200,7 +203,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
     <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar">Cerrar ✕</button>
     <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">←</button>
-    <figure class="lb-fig"><img id="lb-img" src="" alt=""><figcaption class="mono" id="lb-cap"></figcaption></figure>
+    <figure class="lb-fig"><img id="lb-img" src="" alt=""><video id="lb-video" controls playsinline loop preload="metadata" hidden></video><figcaption class="mono" id="lb-cap"></figcaption></figure>
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">→</button>
   </div>
 

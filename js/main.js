@@ -43,7 +43,9 @@
       '<h3 class="work-title">' + esc(p.title) + '</h3><p class="work-sub">' + esc(p.subtitle) + '</p>' +
       '<div class="work-tags">' + p.focus.map(function (f) { return '<span class="tag">' + esc(f) + '</span>'; }).join("") + '</div>' +
       '<span class="work-cta">Ver caso <span aria-hidden="true">↗</span></span></div>' +
-      '<div class="work-media"><img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.title) + '" loading="lazy" decoding="async"></div>' +
+      '<div class="work-media' + (p.hoverImage ? " has-reveal" : "") + (p.coverStyle === "logo" ? " is-logo" : "") + '">' +
+      (p.hoverImage ? '<img class="work-reveal" src="' + esc(p.hoverImage) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : "") +
+      '<img class="work-cover" src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.title) + '" loading="lazy" decoding="async"></div>' +
       '</button>';
   }).join("");
 
@@ -99,7 +101,9 @@
       (p.video ? '<div class="case-video"><div class="case-video-head"><span class="mono">' + esc(p.video.label) + '</span><span class="mono">Vídeo</span></div><div class="case-video-stage' + (p.id === "synora" ? " is-portrait" : "") + '"><video controls playsinline muted loop preload="metadata" poster="' + esc(p.video.poster) + '" aria-label="' + esc(p.video.label) + '"><source src="' + esc(p.video.src) + '" type="video/mp4"></video></div></div>' : "") +
       (p.gallery && p.gallery.length ? '<div class="case-gallery">' + p.gallery.map(function (g, k) {
         var span = g.span || "half";
-        return '<figure class="s-' + esc(span) + '" data-gal="' + k + '" tabindex="0" role="button" aria-label="Ampliar imagen ' + (k + 1) + '"><div class="frame"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="' + (k < 2 ? "eager" : "lazy") + '" decoding="async"></div><figcaption class="mono">' + esc(g.alt) + '</figcaption></figure>';
+        var fit = g.fit === "contain" ? " is-contain" : "";
+        var bg = g.bg ? ' style="background:' + esc(g.bg) + '"' : "";
+        return '<figure class="s-' + esc(span) + fit + '" data-gal="' + k + '" tabindex="0" role="button" aria-label="Ampliar imagen ' + (k + 1) + '"><div class="frame"' + bg + '><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="' + (k < 2 ? "eager" : "lazy") + '" decoding="async"' + bg + '></div><figcaption class="mono">' + esc(g.alt) + '</figcaption></figure>';
       }).join("") + '</div>' : "") +
       '<div class="case-foot"><button type="button" data-go="' + prev + '">← ' + esc(data.selected[prev].title) + '</button><button type="button" data-go="' + next + '">' + esc(data.selected[next].title) + ' →</button></div>';
     inner.querySelectorAll("[data-go]").forEach(function (b) {

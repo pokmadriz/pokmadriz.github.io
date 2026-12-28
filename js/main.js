@@ -35,13 +35,6 @@
   }
   function pad(n) { return String(n).padStart(2, "0"); }
 
-  // Hero preview: 3 compact cards
-  preview.innerHTML = data.selected.map(function (p, i) {
-    return '<button class="pcard" type="button" data-open="' + i + '" aria-label="Abrir caso ' + esc(p.title) + '">' +
-      '<div class="pcard-media"><img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt || p.title) + '" decoding="async"></div>' +
-      '<div class="pcard-meta"><span class="pcard-n">' + esc(p.index) + '</span><div><h3 class="pcard-title">' + esc(p.title) + '</h3><p class="pcard-sub">' + esc(p.subtitle) + '</p></div><span class="pcard-go" aria-hidden="true">↗</span></div>' +
-      '</button>';
-  }).join("");
 
   // Projects: editorial rows
   works.innerHTML = data.selected.map(function (p, i) {
@@ -54,18 +47,23 @@
       '</button>';
   }).join("");
 
-  // Trabajos varios: horizontal reel
-  lab.innerHTML = data.archive.map(function (a, i) {
+  var countEl = document.getElementById("case-count");
+  if (countEl) countEl.textContent = pad(data.selected.length) + " casos";
+
+  // Trabajos varios: carrusel visual, sin pies de foto. Se duplica para el bucle infinito.
+  function reelCard(a, i, clone) {
     var orient = a.orient === "portrait" ? "is-portrait" : "is-landscape";
+    var ratio = a.ratio || (a.orient === "portrait" ? "4 / 5" : "16 / 9");
     var media;
     if (a.type === "video") {
-      media = '<video src="' + esc(a.src) + '" poster="' + esc(a.poster || "") + '" muted loop playsinline preload="metadata" aria-label="' + esc(a.alt) + '"></video><span class="reel-play">Vídeo</span>';
+      media = '<video src="' + esc(a.src) + '" poster="' + esc(a.poster || "") + '" muted loop playsinline preload="metadata" aria-label="' + esc(a.alt) + '"></video><span class="reel-play" aria-hidden="true"></span>';
     } else {
       media = '<img src="' + esc(a.src) + '" alt="' + esc(a.alt) + '" loading="lazy" decoding="async" draggable="false">';
     }
-    return '<figure class="reel-item ' + orient + '"><button class="reel-media" type="button" data-lab="' + i + '" aria-label="Ampliar: ' + esc(a.label) + '">' + media + '</button>' +
-      '<figcaption><span class="mono">' + esc(a.label) + '</span></figcaption></figure>';
-  }).join("");
+    return '<figure class="reel-item ' + orient + '"' + (clone ? ' aria-hidden="true"' : "") + ' style="--ar:' + esc(ratio) + '"><button class="reel-media" type="button" data-lab="' + i + '" aria-label="Ampliar: ' + esc(a.alt || a.label || "pieza") + '"' + (clone ? ' tabindex="-1"' : "") + '>' + media + '</button></figure>';
+  }
+  lab.innerHTML = data.archive.map(function (a, i) { return reelCard(a, i, false); }).join("") +
+    data.archive.map(function (a, i) { return reelCard(a, i, true); }).join("");
 
   document.addEventListener("click", function (e) {
     var o = e.target.closest("[data-open]");
@@ -94,11 +92,15 @@
           '<div><h3 class="mono">Dirección</h3><p>' + esc(p.direction) + '</p><h3 class="mono" style="margin-top:22px">Entregables</h3><ul>' + p.deliverables.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + '</ul></div>' +
         '</div>' +
       '</div>' +
+      (p.links && p.links.length ? '<div class="case-links">' + p.links.map(function (l) {
+        return '<a class="case-link" href="' + esc(l.href) + '" target="_blank" rel="noopener"><span class="mono">' + esc(l.label) + '</span><span>' + esc(l.value) + '</span><span aria-hidden="true">↗</span></a>';
+      }).join("") + '</div>' : "") +
+      (p.notice ? '<div class="case-notice"><span class="mono">Confidencialidad</span><p>' + esc(p.notice) + '</p></div>' : "") +
       (p.video ? '<div class="case-video"><div class="case-video-head"><span class="mono">' + esc(p.video.label) + '</span><span class="mono">Vídeo</span></div><div class="case-video-stage' + (p.id === "synora" ? " is-portrait" : "") + '"><video controls playsinline muted loop preload="metadata" poster="' + esc(p.video.poster) + '" aria-label="' + esc(p.video.label) + '"><source src="' + esc(p.video.src) + '" type="video/mp4"></video></div></div>' : "") +
-      '<div class="case-gallery">' + p.gallery.map(function (g, k) {
+      (p.gallery && p.gallery.length ? '<div class="case-gallery">' + p.gallery.map(function (g, k) {
         var span = g.span || "half";
         return '<figure class="s-' + esc(span) + '" data-gal="' + k + '" tabindex="0" role="button" aria-label="Ampliar imagen ' + (k + 1) + '"><div class="frame"><img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="' + (k < 2 ? "eager" : "lazy") + '" decoding="async"></div><figcaption class="mono">' + esc(g.alt) + '</figcaption></figure>';
-      }).join("") + '</div>' +
+      }).join("") + '</div>' : "") +
       '<div class="case-foot"><button type="button" data-go="' + prev + '">← ' + esc(data.selected[prev].title) + '</button><button type="button" data-go="' + next + '">' + esc(data.selected[next].title) + ' →</button></div>';
     inner.querySelectorAll("[data-go]").forEach(function (b) {
       b.addEventListener("click", function () { renderCase(parseInt(b.getAttribute("data-go"), 10)); modal.scrollTop = 0; });
@@ -190,8 +192,7 @@
     if (reduce || !("IntersectionObserver" in window)) return;
     var groups = [
       [".sec-head"],
-      ["#preview-grid .pcard"],
-      ["#works .work"],
+            ["#works .work"],
       [".caps .cap"],
       ["#lab .reel-item"],
       [".portrait", ".about-body"],
@@ -225,38 +226,108 @@
   })();
 
 
-  // Reel drag + buttons
+  // Reel: bucle infinito, altura uniforme, pausa al pasar el cursor o tocar.
   (function () {
     var reel = lab;
     var prev = document.getElementById("reel-prev");
     var next = document.getElementById("reel-next");
-    if (!reel) return;
+    if (!reel || !data.archive.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var paused = false;
+    var hovering = false;
+    var dragging = false;
+    var touching = false;
+    var resumeTimer = 0;
+    var loopWidth = 0;
+
+    function measure() {
+      var items = reel.querySelectorAll(".reel-item");
+      var n = data.archive.length;
+      if (items.length < n * 2) { loopWidth = 0; return; }
+      loopWidth = items[n].offsetLeft - items[0].offsetLeft;
+    }
+    function wrap() {
+      if (loopWidth <= 0) return;
+      if (reel.scrollLeft >= loopWidth) reel.scrollLeft -= loopWidth;
+      else if (reel.scrollLeft < 0) reel.scrollLeft += loopWidth;
+    }
+    function hold(ms) {
+      paused = true;
+      clearTimeout(resumeTimer);
+      if (ms) resumeTimer = setTimeout(function () { if (!hovering && !dragging && !touching) paused = false; }, ms);
+    }
+    function releaseSoon() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        if (!hovering && !dragging && !touching && lb.hidden) paused = false;
+      }, 1400);
+    }
+
+    measure();
+    window.addEventListener("resize", measure);
+    reel.querySelectorAll("img, video").forEach(function (m) {
+      m.addEventListener("loadedmetadata", measure);
+      m.addEventListener("load", measure);
+    });
+
     function step(dir) {
       var item = reel.querySelector(".reel-item");
-      var w = item ? item.getBoundingClientRect().width + 16 : reel.clientWidth * 0.7;
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var w = item ? item.getBoundingClientRect().width + 14 : reel.clientWidth * 0.6;
+      hold(1600);
       reel.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
+      releaseSoon();
     }
     if (prev) prev.addEventListener("click", function () { step(-1); });
     if (next) next.addEventListener("click", function () { step(1); });
+
+    reel.addEventListener("mouseenter", function () { hovering = true; paused = true; });
+    reel.addEventListener("mouseleave", function () { hovering = false; if (!dragging && !touching) paused = false; });
+    reel.addEventListener("focusin", function () { paused = true; });
+    reel.addEventListener("focusout", function () { if (!hovering) paused = false; });
+
     var down = false, startX = 0, startScroll = 0, moved = false;
     reel.addEventListener("pointerdown", function (e) {
+      touching = e.pointerType === "touch";
+      hold(0);
       if (e.pointerType === "touch") return;
-      down = true; moved = false; startX = e.clientX; startScroll = reel.scrollLeft;
+      down = true; dragging = true; moved = false; startX = e.clientX; startScroll = reel.scrollLeft;
     });
     reel.addEventListener("pointermove", function (e) {
       if (!down) return;
       var dx = e.clientX - startX;
       if (Math.abs(dx) > 6) { moved = true; reel.classList.add("is-drag"); }
-      if (moved) reel.scrollLeft = startScroll - dx;
+      if (moved) { reel.scrollLeft = startScroll - dx; wrap(); }
     });
-    function endDrag() { down = false; reel.classList.remove("is-drag"); }
+    function endDrag() {
+      down = false; dragging = false; touching = false;
+      reel.classList.remove("is-drag");
+      releaseSoon();
+    }
     reel.addEventListener("pointerup", endDrag);
-    reel.addEventListener("pointerleave", endDrag);
+    reel.addEventListener("pointercancel", endDrag);
+    reel.addEventListener("pointerleave", function () { if (down) endDrag(); });
+    reel.addEventListener("touchstart", function () { touching = true; hold(0); }, { passive: true });
+    reel.addEventListener("touchend", function () { touching = false; releaseSoon(); }, { passive: true });
+    reel.addEventListener("wheel", function () { hold(1200); releaseSoon(); }, { passive: true });
+    reel.addEventListener("scroll", wrap, { passive: true });
     reel.addEventListener("click", function (e) {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
     }, true);
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduce) {
+      var last = performance.now();
+      function tick(now) {
+        var dt = Math.min(48, now - last);
+        last = now;
+        if (!paused && lb.hidden && modal.hidden && loopWidth > 0) {
+          reel.scrollLeft += dt * 0.035;
+          wrap();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
     if (!reduce && "IntersectionObserver" in window) {
       var vio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -264,7 +335,7 @@
           if (en.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
           else v.pause();
         });
-      }, { threshold: 0.45 });
+      }, { threshold: 0.35 });
       reel.querySelectorAll("video").forEach(function (v) { vio.observe(v); });
     }
   })();

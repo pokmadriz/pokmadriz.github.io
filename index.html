@@ -3,85 +3,190 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Álvaro Martín · POK — Brand & Visual Designer · Dirección creativa y sistemas de producción visual con IA · Madrid</title>
-  <meta name="description" content="Portfolio de Álvaro Martín (POK): dirección creativa, branding y producción visual con IA para marcas, estudios y equipos de marketing en Madrid.">
-  <meta property="og:title" content="Álvaro Martín · POK — Dirección creativa">
-  <meta property="og:description" content="Brand & Visual Designer · Dirección creativa y sistemas de producción visual con IA · Madrid">
+  <title>Álvaro Martín · POK — Brand & Visual Designer · Dirección creativa y sistemas visuales con IA · Madrid</title>
+  <meta name="description" content="Álvaro Martín (POK), Brand & Visual Designer en Madrid. Dirección creativa, identidad y sistemas de producción visual con IA para marcas, estudios y equipos.">
+  <meta property="og:title" content="Álvaro Martín · POK — Brand & Visual Designer">
+  <meta property="og:description" content="Dirección creativa, identidad y sistemas visuales con IA · Madrid">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pokmadriz.github.io/">
   <meta property="og:image" content="https://pokmadriz.github.io/assets/og-portfolio-pok.png">
-  <meta name="theme-color" content="#070707">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f4f3ef' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F6F5F1">
+  <link rel="canonical" href="https://pokmadriz.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F5F1'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23111113' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#inicio" aria-label="Inicio">Álvaro Martín <span>· POK</span><small>Brand & Visual Designer · Dirección creativa y sistemas de producción visual con IA · Madrid</small></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#trabajo">Trabajo</a>
-      <a href="#archivo">Archivo</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#inicio" aria-label="Inicio">Álvaro Martín <span class="brand-tag">POK</span></a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#archivo">Archivo</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="top-right">
+        <span class="place"><i class="dot" aria-hidden="true"></i>Madrid · ES</span>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+      </div>
+    </div>
   </header>
 
   <main id="inicio">
+    <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Portfolio · Madrid</p>
-      <h1>Dirección creativa, branding<br>y producción visual <em>con IA</em></h1>
-      <p class="hero-sub">Construyo identidades y sistemas visuales para que las marcas, sus campañas y sus canales comuniquen con criterio y funcionen.</p>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker mono">Brand &amp; Visual Designer · Madrid</p>
+          <h1 class="hero-title">Dirección creativa, <i>identidad</i> y sistemas visuales <i>con IA.</i></h1>
+          <p class="hero-sub">Soy <strong>Álvaro Martín (POK)</strong>. Construyo sistemas de marca y flujos de producción visual con IA que escalan campañas manteniendo la coherencia estética.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-pillars" aria-label="Enfoque">
+          <p class="mono pillars-label">Enfoque</p>
+          <a class="pillar" href="#enfoque"><span class="mono">01</span><span>Branding &amp; Dirección Creativa</span></a>
+          <a class="pillar" href="#enfoque"><span class="mono">02</span><span>Sistemas Visuales con IA</span></a>
+          <a class="pillar" href="#enfoque"><span class="mono">03</span><span>3D &amp; Campañas</span></a>
+        </aside>
+      </div>
+
+      <div class="wrap hero-preview">
+        <div class="preview-head">
+          <span class="mono">Proyectos seleccionados</span>
+          <a class="mono preview-all" href="#proyectos">Ver todos ↓</a>
+        </div>
+        <div class="preview-grid" id="preview-grid"></div>
+      </div>
     </section>
 
-    <section id="trabajo" class="section">
-      <div class="section-head">
-        <h2>Selected Work</h2>
-        <p>Casos completos de dirección creativa</p>
-      </div>
-      <div class="grid" id="selected-grid"></div>
-    </section>
-
-    <section id="archivo" class="section archive">
-      <div class="section-head">
-        <h2>Archive <span class="slash">/</span> Lab</h2>
-        <p>Piezas sueltas, renders y experimentos</p>
-      </div>
-      <div class="strip" id="archive-strip" aria-label="Galería de piezas sueltas">
-        <div class="strip-track" id="archive-track"></div>
+    <!-- 01 PROYECTOS -->
+    <section id="proyectos" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">01 · Proyectos</span>
+          <h2>Proyectos <i>seleccionados</i></h2>
+          <span class="mono sec-count">03 casos</span>
+        </div>
+        <div class="works" id="works"></div>
       </div>
     </section>
 
-    <section id="contacto" class="section about">
-      <div class="section-head">
-        <h2>Sobre mí</h2>
+    <!-- 02 ENFOQUE -->
+    <section id="enfoque" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">02 · Enfoque</span>
+          <h2>Qué <i>construyo</i></h2>
+          <span class="mono sec-count">Capacidades</span>
+        </div>
+        <div class="caps">
+          <article class="cap">
+            <span class="mono cap-n">01</span>
+            <h3>Branding &amp; <i>Dirección Creativa</i></h3>
+            <p>Identidad visual, sistemas de marca, dirección de arte y producto.</p>
+          </article>
+          <article class="cap">
+            <span class="mono cap-n">02</span>
+            <h3>Sistemas Visuales <i>con IA</i></h3>
+            <p>Flujos automatizados para escalar producción visual y campañas manteniendo coherencia de marca.</p>
+          </article>
+          <article class="cap">
+            <span class="mono cap-n">03</span>
+            <h3>3D, Web &amp; <i>Campañas Multicanal</i></h3>
+            <p>Escenas 3D, diseño para ecommerce y creatividades digitales para producto real.</p>
+          </article>
+        </div>
       </div>
-      <div class="about-grid">
-        <p class="about-lead">Dirección creativa y sistemas visuales con IA para marcas, estudios y equipos de marketing.</p>
-        <div class="about-body">
-          <p>Trabajo desde Madrid uniendo dirección de arte y flujos de producción con IA para llevar un concepto a piezas finales con coherencia y rapidez. Soy fundador y director creativo de OUTTLAW®.</p>
-          <p>Abierto a proyectos con marcas y estudios, y a incorporarme a equipos creativos.</p>
-          <div class="links">
-            <a class="btn" href="https://www.linkedin.com/in/alvaromartinpok/" target="_blank" rel="noopener">Contactar por LinkedIn</a>
-            <a class="txt-link" href="https://www.linkedin.com/in/alvaromartinpok/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="txt-link" href="https://www.instagram.com/outtlawspain/" target="_blank" rel="noopener">Instagram · OUTTLAW®</a>
+    </section>
+
+    <!-- 03 ARCHIVO -->
+    <section id="archivo" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">03 · Archivo / Lab</span>
+          <h2>Piezas <i>&amp; experimentos</i></h2>
+          <span class="mono sec-count">3D · Detalle · Proceso</span>
+        </div>
+        <div class="lab" id="lab"></div>
+      </div>
+    </section>
+
+    <!-- 04 SOBRE MÍ -->
+    <section id="sobre-mi" class="section about">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono">04 · Sobre mí</span>
+          <h2>Álvaro Martín <i>· POK</i></h2>
+          <span class="mono sec-count">Madrid · ES</span>
+        </div>
+        <div class="about-grid">
+          <figure class="portrait">
+            <img src="assets/linkedin-avatar-pok.jpg" alt="Retrato en blanco y negro de Álvaro Martín" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-body">
+            <p class="about-lead">Brand &amp; Visual Designer en <i>Madrid</i>, entre la dirección de arte y la producción visual con IA.</p>
+            <p>Estudio el Grado en Diseño Gráfico en UDIT, después de formarme en CEV en Animación 3D e Imagen y Sonido. Actualmente hago prácticas de diseño gráfico y visual en Telefónica, en el proyecto eSIMFLAG, y soy fundador de OUTTLAW®.</p>
+            <dl class="about-facts">
+              <div><dt class="mono">Formación</dt><dd>Grado en Diseño Gráfico · UDIT<br>Animación 3D e Imagen y Sonido · CEV</dd></div>
+              <div><dt class="mono">Ahora</dt><dd>Prácticas de diseño gráfico y visual · Telefónica (eSIMFLAG)</dd></div>
+              <div><dt class="mono">Marca propia</dt><dd>Fundador · OUTTLAW®</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <span>Álvaro Martín · POK</span>
-    <span>Madrid · <span id="year"></span></span>
-  </footer>
+  <!-- 05 CONTACTO (banda oscura) -->
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <div class="sec-head sec-head-dark">
+        <span class="mono">05 · Contacto</span>
+        <span class="mono sec-count">Proyectos · Equipos</span>
+      </div>
+      <h2 class="contact-title">¿Hablamos de un <i>proyecto</i> o <i>equipo</i>?</h2>
+      <a class="contact-link" href="https://www.linkedin.com/in/alvaromartinpok/" target="_blank" rel="noopener">
+        <span class="mono">LinkedIn</span>
+        <span class="contact-val">linkedin.com/in/alvaromartinpok</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <footer class="foot mono">
+        <span>© <span id="year"></span> Álvaro Martín · POK</span>
+        <span>Brand &amp; Visual Designer · Madrid</span>
+        <a href="#inicio">Volver arriba ↑</a>
+      </footer>
+    </div>
+  </section>
 
+  <!-- Case study -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
     <div class="case-bar">
-      <span class="case-bar-label" id="case-bar-label"></span>
-      <button class="case-close" id="case-close" type="button" aria-label="Cerrar caso">Cerrar ✕</button>
+      <div class="wrap case-bar-in">
+        <span class="mono" id="case-bar-label"></span>
+        <div class="case-bar-nav">
+          <button type="button" id="case-prev" aria-label="Caso anterior">←</button>
+          <button type="button" id="case-next" aria-label="Caso siguiente">→</button>
+          <button type="button" class="case-close" id="case-close">Cerrar <span aria-hidden="true">✕</span></button>
+        </div>
+      </div>
     </div>
-    <article class="case-inner" id="case-inner"></article>
+    <article class="wrap case-inner" id="case-inner"></article>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar">Cerrar ✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">←</button>
+    <figure class="lb-fig"><img id="lb-img" src="" alt=""><figcaption class="mono" id="lb-cap"></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">→</button>
   </div>
 
   <script src="data/projects.js"></script>

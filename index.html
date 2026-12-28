@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Álvaro Martín · POK — Brand & Visual Designer · Dirección creativa y sistemas visuales con IA · Madrid</title>
-  <meta name="description" content="Álvaro Martín (POK), Brand & Visual Designer en Madrid. Dirección creativa, identidad y sistemas de producción visual con IA para marcas, estudios y equipos.">
+  <title>Álvaro Martín · POK — Brand &amp; Visual Designer · Dirección creativa e identidad · Madrid</title>
+  <meta name="description" content="Álvaro Martín (POK), Brand &amp; Visual Designer en Madrid. Dirección creativa, identidad y producción visual para marcas, estudios y equipos.">
   <meta property="og:title" content="Álvaro Martín · POK — Brand & Visual Designer">
-  <meta property="og:description" content="Dirección creativa, identidad y sistemas visuales con IA · Madrid">
+  <meta property="og:description" content="Dirección creativa, identidad y producción visual · Madrid">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pokmadriz.github.io/">
   <meta property="og:image" content="https://pokmadriz.github.io/assets/og-portfolio-pok.png">
@@ -19,13 +19,14 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduce && !sessionStorage.getItem("pok_intro_seen")) {
-          document.documentElement.classList.add("intro-on");
-          sessionStorage.setItem("pok_intro_seen", "1");
-        }
-      } catch (e) {}
+        if (reduce) return;
+        root.classList.add("intro-on");
+        // Fallback: never let the overlay stay on screen if main.js fails.
+        setTimeout(function () { root.classList.remove("intro-on"); root.classList.add("intro-done"); }, 3600);
+      } catch (e) { root.classList.remove("intro-on"); }
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
@@ -49,7 +50,7 @@
         <a href="#contacto">Contacto</a>
       </nav>
       <div class="top-right">
-        <span class="place"><i class="dot" aria-hidden="true"></i>Madrid · ES</span>
+        <span class="place">Madrid · ES</span>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
       </div>
     </div>
@@ -61,19 +62,13 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="kicker mono">Brand &amp; Visual Designer · Madrid</p>
-          <h1 class="hero-title">Dirección creativa, <i>identidad</i> y sistemas visuales <i>con IA.</i></h1>
-          <p class="hero-sub">Soy <strong>Álvaro Martín (POK)</strong>. Construyo sistemas de marca y flujos de producción visual con IA que escalan campañas manteniendo la coherencia estética.</p>
+          <h1 class="hero-title">Dirección creativa, <i>identidad</i> y sistemas visuales.</h1>
+          <p class="hero-sub">Soy <strong>Álvaro Martín (POK)</strong>. Diseño identidades, dirijo la imagen de campañas y construyo marcas con una mirada coherente de principio a fin.</p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
             <a class="btn" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="hero-pillars" aria-label="Enfoque">
-          <p class="mono pillars-label">Enfoque</p>
-          <a class="pillar" href="#enfoque"><span class="mono">01</span><span>Branding &amp; Dirección Creativa</span></a>
-          <a class="pillar" href="#enfoque"><span class="mono">02</span><span>Sistemas Visuales con IA</span></a>
-          <a class="pillar" href="#enfoque"><span class="mono">03</span><span>3D &amp; Campañas</span></a>
-        </aside>
       </div>
 
       <div class="wrap hero-preview">
@@ -89,8 +84,8 @@
     <section id="proyectos" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <span class="mono">01 · Proyectos</span>
-          <h2>Proyectos <i>seleccionados</i></h2>
+          <span class="mono">Proyectos</span>
+          <h2>Proyectos seleccionados</h2>
           <span class="mono sec-count">03 casos</span>
         </div>
         <div class="works" id="works"></div>
@@ -101,24 +96,21 @@
     <section id="enfoque" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <span class="mono">02 · Enfoque</span>
-          <h2>Qué <i>construyo</i></h2>
+          <span class="mono">Enfoque</span>
+          <h2>Qué construyo</h2>
           <span class="mono sec-count">Capacidades</span>
         </div>
         <div class="caps">
           <article class="cap">
-            <span class="mono cap-n">01</span>
-            <h3>Branding &amp; <i>Dirección Creativa</i></h3>
+            <h3>Branding &amp; Dirección Creativa</h3>
             <p>Identidad visual, sistemas de marca, dirección de arte y producto.</p>
           </article>
           <article class="cap">
-            <span class="mono cap-n">02</span>
-            <h3>Sistemas Visuales <i>con IA</i></h3>
-            <p>Flujos automatizados para escalar producción visual y campañas manteniendo coherencia de marca.</p>
+            <h3>Dirección de Arte &amp; Producción Visual</h3>
+            <p>Concepto, dirección de arte y producción de imagen para campañas, editoriales y piezas de marca.</p>
           </article>
           <article class="cap">
-            <span class="mono cap-n">03</span>
-            <h3>3D, Web &amp; <i>Campañas Multicanal</i></h3>
+            <h3>3D, Web &amp; Campañas Multicanal</h3>
             <p>Escenas 3D, diseño para ecommerce y creatividades digitales para producto real.</p>
           </article>
         </div>
@@ -129,8 +121,8 @@
     <section id="archivo" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <span class="mono">03 · Archivo / Lab</span>
-          <h2>Piezas <i>&amp; experimentos</i></h2>
+          <span class="mono">Archivo / Lab</span>
+          <h2>Piezas &amp; experimentos</h2>
           <span class="mono sec-count">3D · Detalle · Proceso</span>
         </div>
         <div class="lab" id="lab"></div>
@@ -141,8 +133,8 @@
     <section id="sobre-mi" class="section about">
       <div class="wrap">
         <div class="sec-head">
-          <span class="mono">04 · Sobre mí</span>
-          <h2>Álvaro Martín <i>· POK</i></h2>
+          <span class="mono">Sobre mí</span>
+          <h2>Álvaro Martín · POK</h2>
           <span class="mono sec-count">Madrid · ES</span>
         </div>
         <div class="about-grid">
@@ -150,7 +142,7 @@
             <img src="assets/linkedin-avatar-pok.jpg" alt="Retrato en blanco y negro de Álvaro Martín" loading="lazy" decoding="async">
           </figure>
           <div class="about-body">
-            <p class="about-lead">Brand &amp; Visual Designer en <i>Madrid</i>, entre la dirección de arte y la producción visual con IA.</p>
+            <p class="about-lead">Brand &amp; Visual Designer en Madrid, entre la dirección de arte y la producción visual.</p>
             <p>Estudio el Grado en Diseño Gráfico en UDIT, después de formarme en CEV en Animación 3D e Imagen y Sonido. Actualmente hago prácticas de diseño gráfico y visual en Telefónica, en el proyecto eSIMFLAG, y soy fundador de OUTTLAW®.</p>
             <dl class="about-facts">
               <div><dt class="mono">Formación</dt><dd>Grado en Diseño Gráfico · UDIT<br>Animación 3D e Imagen y Sonido · CEV</dd></div>
@@ -167,7 +159,7 @@
   <section id="contacto" class="contact">
     <div class="wrap">
       <div class="sec-head sec-head-dark">
-        <span class="mono">05 · Contacto</span>
+        <span class="mono">Contacto</span>
         <span class="mono sec-count">Proyectos · Equipos</span>
       </div>
       <h2 class="contact-title">¿Hablamos de un <i>proyecto</i> o <i>equipo</i>?</h2>

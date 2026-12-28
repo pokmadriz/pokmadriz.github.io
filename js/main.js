@@ -1,10 +1,17 @@
 (function () {
   "use strict";
-  // Intro overlay: shown once per session (decided in <head>), then removed from the page.
+  // Intro overlay: plays on every normal load (decided in <head>); exits at ~1.85 s and is gone by ~2.75 s.
   var root = document.documentElement;
-  if (root.classList.contains("intro-on")) {
-    setTimeout(function () { root.classList.remove("intro-on"); root.classList.add("intro-done"); }, 1200);
+  var introActive = root.classList.contains("intro-on");
+  function endIntro() {
+    if (!root.classList.contains("intro-on")) return;
+    root.classList.remove("intro-on");
+    root.classList.add("intro-exit");
+    setTimeout(function () { root.classList.remove("intro-exit"); root.classList.add("intro-done"); }, 1000);
   }
+  if (introActive) setTimeout(endIntro, 1850);
+  // Safety net in case timers are throttled.
+  setTimeout(function () { root.classList.remove("intro-on", "intro-exit"); if (introActive) root.classList.add("intro-done"); }, 4000);
   var data = window.PORTFOLIO || { selected: [], archive: [] };
   var works = document.getElementById("works");
   var preview = document.getElementById("preview-grid");
@@ -50,7 +57,7 @@
   // Archive
   lab.innerHTML = data.archive.map(function (a, i) {
     return '<figure class="lab-item"><button class="lab-btn" type="button" data-lab="' + i + '" aria-label="Ampliar: ' + esc(a.label) + '"><img src="' + esc(a.src) + '" alt="' + esc(a.alt) + '" loading="lazy" decoding="async"></button>' +
-      '<figcaption><span class="mono">' + esc(a.label) + '</span><span class="mono">' + pad(i + 1) + '</span></figcaption></figure>';
+      '<figcaption><span class="mono">' + esc(a.label) + '</span></figcaption></figure>';
   }).join("");
 
   document.addEventListener("click", function (e) {
@@ -155,6 +162,47 @@
   var hash = location.hash.replace("#", "");
   var idx = data.selected.findIndex(function (p) { return p.id === hash; });
   if (idx >= 0) openCase(idx);
+
+
+  // Scroll reveal
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var groups = [
+      [".sec-head"],
+      ["#preview-grid .pcard"],
+      ["#works .work"],
+      [".caps .cap"],
+      ["#lab .lab-item"],
+      [".portrait", ".about-body"],
+      [".contact .sec-head", ".contact-title", ".contact-link", ".contact .foot"]
+    ];
+    var items = [];
+    groups.forEach(function (sels) {
+      var nodes = [];
+      sels.forEach(function (sel) { document.querySelectorAll(sel).forEach(function (n) { nodes.push(n); }); });
+      nodes.forEach(function (n, k) {
+        n.classList.add("rv");
+        n.style.setProperty("--rv-delay", Math.min(k, 5) * 80 + "ms");
+        items.push(n);
+      });
+    });
+    if (!items.length) return;
+    root.classList.add("reveal-on");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (n) { io.observe(n); });
+    // Fallback: reveal anything still hidden after a while if observer never fires.
+    setTimeout(function () {
+      items.forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) n.classList.add("in");
+      });
+    }, 5000);
+  })();
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

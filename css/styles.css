@@ -172,6 +172,7 @@ strong { font-weight: 600; }
 .contact-title i { font-size: 1.08em; }
 .contact-link { display: grid; grid-template-columns: 140px 1fr auto; align-items: center; gap: 16px; padding: 22px 0; border-top: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); transition: padding-left .35s var(--ease); }
 .contact-link:hover { padding-left: 8px; }
+.contact-link-next { border-top: 0; }
 .contact-val { font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -.01em; }
 .arrow { font-size: 22px; color: var(--dark-muted); transition: transform .35s var(--ease), color .3s; }
 .contact-link:hover .arrow { transform: translate(3px, -3px); color: var(--dark-ink); }

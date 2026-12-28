@@ -11,15 +11,33 @@
   <meta property="og:url" content="https://pokmadriz.github.io/">
   <meta property="og:image" content="https://pokmadriz.github.io/assets/og-portfolio-pok.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F6F5F1">
+  <meta name="theme-color" content="#09090B">
   <link rel="canonical" href="https://pokmadriz.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F5F1'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23111113' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23F5F5F7' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !sessionStorage.getItem("pok_intro_seen")) {
+          document.documentElement.classList.add("intro-on");
+          sessionStorage.setItem("pok_intro_seen", "1");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">
+      <span class="intro-name">Álvaro Martín</span>
+      <span class="intro-line"></span>
+      <span class="intro-pok">POK</span>
+    </div>
+  </div>
   <header class="top" id="top">
     <div class="wrap top-in">
       <a class="brand" href="#inicio" aria-label="Inicio">Álvaro Martín <span class="brand-tag">POK</span></a>

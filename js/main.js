@@ -1,5 +1,10 @@
 (function () {
   "use strict";
+  // Intro overlay: shown once per session (decided in <head>), then removed from the page.
+  var root = document.documentElement;
+  if (root.classList.contains("intro-on")) {
+    setTimeout(function () { root.classList.remove("intro-on"); root.classList.add("intro-done"); }, 1200);
+  }
   var data = window.PORTFOLIO || { selected: [], archive: [] };
   var works = document.getElementById("works");
   var preview = document.getElementById("preview-grid");

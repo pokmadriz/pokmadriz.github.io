@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álvaro Martín · POK — Dirección creativa, branding y producción visual con IA · Madrid</title>
+  <meta name="description" content="Portfolio de Álvaro Martín (POK): dirección creativa, branding y producción visual con IA para marcas, estudios y equipos de marketing en Madrid.">
+  <meta property="og:title" content="Álvaro Martín · POK — Dirección creativa">
+  <meta property="og:description" content="Dirección creativa, branding y producción visual con IA · Madrid">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pokmadriz.github.io/">
+  <meta property="og:image" content="https://pokmadriz.github.io/assets/outtlaw-chavales.jpg">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f4f3ef' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Inicio">Álvaro Martín <span>· POK</span><small>Dirección creativa, branding y producción visual con IA · Madrid</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#trabajo">Trabajo</a>
+      <a href="#archivo">Archivo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="eyebrow">Portfolio · Madrid</p>
+      <h1>Dirección creativa, branding<br>y producción visual <em>con IA</em></h1>
+      <p class="hero-sub">Construyo identidades y sistemas visuales para que las marcas, sus campañas y sus canales comuniquen con criterio y funcionen.</p>
+    </section>
+
+    <section id="trabajo" class="section">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <p>Casos completos de dirección creativa</p>
+      </div>
+      <div class="grid" id="selected-grid"></div>
+    </section>
+
+    <section id="archivo" class="section archive">
+      <div class="section-head">
+        <h2>Archive <span class="slash">/</span> Lab</h2>
+        <p>Piezas sueltas, renders y experimentos</p>
+      </div>
+      <div class="strip" id="archive-strip" aria-label="Galería de piezas sueltas">
+        <div class="strip-track" id="archive-track"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section about">
+      <div class="section-head">
+        <h2>Sobre mí</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead">Dirección creativa y sistemas visuales con IA para marcas, estudios y equipos de marketing.</p>
+        <div class="about-body">
+          <p>Trabajo desde Madrid uniendo dirección de arte y flujos de producción con IA para llevar un concepto a piezas finales con coherencia y rapidez. Soy fundador y director creativo de OUTTLAW®.</p>
+          <p>Abierto a proyectos con marcas y estudios, y a incorporarme a equipos creativos.</p>
+          <div class="links">
+            <a class="btn" href="https://www.linkedin.com/in/alvaro-martin-alvarez-18b3a8198/" target="_blank" rel="noopener">Contactar por LinkedIn</a>
+            <a class="txt-link" href="https://www.linkedin.com/in/alvaro-martin-alvarez-18b3a8198/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="txt-link" href="https://www.instagram.com/outtlawspain/" target="_blank" rel="noopener">Instagram · OUTTLAW®</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Álvaro Martín · POK</span>
+    <span>Madrid · <span id="year"></span></span>
+  </footer>
+
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+    <div class="case-bar">
+      <span class="case-bar-label" id="case-bar-label"></span>
+      <button class="case-close" id="case-close" type="button" aria-label="Cerrar caso">Cerrar ✕</button>
+    </div>
+    <article class="case-inner" id="case-inner"></article>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

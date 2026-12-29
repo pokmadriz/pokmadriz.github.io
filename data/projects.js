@@ -148,8 +148,25 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: "second-chance",
+      id: "ikea-poang",
       index: "05",
+      title: "IKEA · POÄNG",
+      subtitle: "Propuesta de campaña · 50 aniversario POÄNG",
+      role: "Dirección de arte, copywriting e instalación en punto de venta",
+      focus: ["Concepto de campaña", "Dirección de arte", "Copywriting", "Punto de venta"],
+      cover: "assets/ikea-poang-cover.jpg",
+      coverAlt: "Logotipo de IKEA en blanco centrado sobre fondo negro",
+      coverStyle: "logo",
+      context: "Propuesta de campaña · 50 aniversario POÄNG — Dirección de arte, copywriting e instalación en punto de venta. Con humor, la campaña compara lo efímero de algunas relaciones con la durabilidad de un clásico: «Te cambió en 2 meses» frente a «50 años y nunca te falló».",
+      direction: "El cartel adopta el lenguaje de los manuales de IKEA, con una ilustración lineal, tipografía contundente y una etiqueta de producto. La idea se traslada al espacio físico mediante una instalación con un sillón POÄNG y fichas informativas, bajo el mensaje «Si eliges comodidad asegúrate que dure».",
+      deliverables: ["Concepto de campaña", "Copywriting", "Cartel principal", "Etiquetas de producto", "Diseño de instalación en punto de venta"],
+      gallery: [
+        { src: "assets/ikea-poang.jpg", alt: "IKEA · POÄNG: cartel de campaña y propuesta de instalación en punto de venta", span: "hero", fit: "contain", bg: "#FFFFFF" }
+      ]
+    },
+    {
+      id: "second-chance",
+      index: "06",
       title: "Second Chance",
       subtitle: "Dirección de arte y producción visual cinematográfica",
       role: "Dirección de arte y producción visual",
@@ -179,22 +196,6 @@ window.PORTFOLIO = {
         { src: "assets/sc-pasillo.jpg", alt: "Pasillo de la universidad", span: "half" },
         { src: "assets/sc-escena-pintura.jpg", alt: "Escena de un personaje pintando", span: "half" },
         { src: "assets/sc-triptico.jpg", alt: "Los tres protagonistas caminando", span: "hero" }
-      ]
-    },
-    {
-      id: "ikea-poang",
-      index: "06",
-      title: "IKEA · POÄNG",
-      subtitle: "Propuesta de campaña · 50 aniversario POÄNG",
-      role: "Dirección de arte, copywriting e instalación en punto de venta",
-      focus: ["Concepto de campaña", "Dirección de arte", "Copywriting", "Punto de venta"],
-      cover: "assets/ikea-poang-cover.jpg",
-      coverAlt: "Propuesta de campaña IKEA · POÄNG: cartel y sillón POÄNG sobre una plataforma circular",
-      context: "Propuesta de campaña · 50 aniversario POÄNG — Dirección de arte, copywriting e instalación en punto de venta. Con humor, la campaña compara lo efímero de algunas relaciones con la durabilidad de un clásico: «Te cambió en 2 meses» frente a «50 años y nunca te falló».",
-      direction: "El cartel adopta el lenguaje de los manuales de IKEA, con una ilustración lineal, tipografía contundente y una etiqueta de producto. La idea se traslada al espacio físico mediante una instalación con un sillón POÄNG y fichas informativas, bajo el mensaje «Si eliges comodidad asegúrate que dure».",
-      deliverables: ["Concepto de campaña", "Copywriting", "Cartel principal", "Etiquetas de producto", "Diseño de instalación en punto de venta"],
-      gallery: [
-        { src: "assets/ikea-poang.jpg", alt: "IKEA · POÄNG: cartel de campaña y propuesta de instalación en punto de venta", span: "hero", fit: "contain", bg: "#050506" }
       ]
     }
   ],

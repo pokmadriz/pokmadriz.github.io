@@ -592,3 +592,12 @@ html.intro-on .intro { background: #050506; }
 .case-gallery img[src="assets/outtlaw-campana-retrato.jpg"] { object-position: center 15%; }
 .case-gallery img[src="assets/outtlaw-campana-azotea.jpg"] { object-position: center 35%; }
 .case-gallery img[src="assets/outtlaw-denom-playa.jpg"] { object-position: center 85%; }
+
+/* IKEA · POÄNG: mostrar la composición completa y legible */
+.case-gallery figure:has(img[src="assets/ikea-poang.jpg"]) .frame {
+  aspect-ratio: 1600 / 1556;
+  max-width: 820px;
+  width: 100%;
+  align-self: center;
+}
+.case-gallery figure:has(img[src="assets/ikea-poang.jpg"]) { background: #050506; }
